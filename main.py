@@ -10,14 +10,10 @@ import os
 ENTRY = 'Our AI finally passed the Turing test today - not by sounding human, but by blaming the intern for its own mistakes.'
 
 
-def write_entry(text, out_dir="/output"):
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
-
-
 def main():
-    write_entry(ENTRY)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
     print(f"wrote entry.txt ({len(ENTRY)} chars)")
 
 
